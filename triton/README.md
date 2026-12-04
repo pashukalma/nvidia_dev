@@ -1,13 +1,13 @@
 #### Implementation of Triton Kernels
 
 **Vector Addition**: 
-Implements element-wise vector addition ($Z = X + Y$$Z = X + Y$) utilizing 1D indexing thread blocks, memory masking boundary guards, and validation checks comparing Triton against a baseline PyTorch implementation.
+Implements element-wise vector addition ($Z = X + Y$) utilizing 1D indexing thread blocks, memory masking boundary guards, and validation checks comparing Triton against a baseline PyTorch implementation.
 
 **Vector Addition Performance Benchmarking**: 
-Evaluates and generates custom GB/s memory bandwidth scaling plots comparison of CPU-based Python list calculations, standard PyTorch, and our custom Triton addition kernel across a range of exponential memory sizes ($2^{12}$$2^{12}$ to $2^{27}$$2^{27}$).
+Evaluates and generates custom GB/s memory bandwidth scaling plots comparison of CPU-based Python list calculations, standard PyTorch, and our custom Triton addition kernel across a range of exponential memory sizes ($2^{12}$ to $2^{27}$).
 
 **SiLU Activation**: 
-Points out memory blocks to calculate the Sigmoid Linear Unit ($\text{SiLU}(x) = x \cdot \sigma(x)$$\text{SiLU}(x) = x \cdot \sigma(x)$) activation function sequentially over large arrays using safe out-of-bounds pointer offsets.
+Points out memory blocks to calculate the Sigmoid Linear Unit ($\text{SiLU}(x) = x \cdot \sigma(x)$) activation function sequentially over large arrays using safe out-of-bounds pointer offsets.
 
 **SwiGLU Kernel**: 
 Splits the input tensor into two separate parallel streams, gates the first half utilizing a Swish (SiLU) activation module, and computes the element-wise gate product with the second half.
